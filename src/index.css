@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Dark theme is class-based (.dark on <html>), toggled by ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Claude-console grammar, indigo accent: warm neutrals, serif display,
+ * quiet chrome. One token set per theme; every component reads only these.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #faf9f5;            /* warm ivory page */
+  --surface: #ffffff;        /* cards, sidebar, topbar */
+  --surface-2: #f4f2ea;      /* table headers, subtle wells, hovers */
+  --line: #e8e4d9;           /* warm 1px lines */
+  --line-strong: #d9d4c5;
+  --ink: #3d3929;            /* warm near-black text */
+  --ink-2: #716e5f;          /* secondary text */
+  --ink-3: #a09c8c;          /* muted, placeholders */
+
+  --accent: #4f46e5;         /* indigo-600 */
+  --accent-hover: #4338ca;   /* indigo-700 */
+  --accent-fg: #ffffff;
+  --accent-soft: #eef0fe;    /* indigo tint for active pills */
+  --accent-soft-ink: #4338ca;
+
+  --ok: #1a7f4e;
+  --ok-soft: #e7f4ec;
+  --warn: #a16207;
+  --warn-soft: #fbf3e0;
+  --bad: #be123c;
+  --bad-soft: #fdeef1;
+  --info: #0369a1;
+  --info-soft: #e8f2fa;
+
+  --shadow-card: 0 1px 2px rgb(28 25 16 / 0.04), 0 4px 16px rgb(28 25 16 / 0.05);
+  --shadow-pop: 0 4px 12px rgb(28 25 16 / 0.08), 0 16px 40px rgb(28 25 16 / 0.12);
+  --scrollbar: #d6d1c2;
+  --scrollbar-hover: #bdb7a4;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #262624;             /* warm charcoal */
+  --surface: #30302e;
+  --surface-2: #3a3a37;
+  --line: #40403c;
+  --line-strong: #4c4b46;
+  --ink: #f5f4ee;
+  --ink-2: #b5b2a6;
+  --ink-3: #8a867a;
+
+  --accent: #818cf8;         /* indigo-400 for contrast on dark */
+  --accent-hover: #a5b4fc;
+  --accent-fg: #1e1b4b;
+  --accent-soft: rgb(129 140 248 / 0.14);
+  --accent-soft-ink: #c7d2fe;
+
+  --ok: #4ade80;
+  --ok-soft: rgb(74 222 128 / 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgb(251 191 36 / 0.12);
+  --bad: #fb7185;
+  --bad-soft: rgb(251 113 133 / 0.12);
+  --info: #7dd3fc;
+  --info-soft: rgb(125 211 252 / 0.12);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.24);
+  --shadow-pop: 0 4px 12px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.4);
+  --scrollbar: #4c4b46;
+  --scrollbar-hover: #5f5e58;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-ink: var(--accent-soft-ink);
+
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html { @apply antialiased; }
+body {
+  @apply bg-bg text-ink font-sans;
+  font-feature-settings: "cv11", "ss01"; /* Inter: slightly warmer one-story a */
+}
+
+/* Display voice: page titles, card titles, stat values — same Inter,
+ * slightly tighter tracking so weight + size carry the hierarchy. */
+.font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+
+/* Keyboard focus: one indigo ring app-wide; :where() keeps it overridable. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Slim, quiet scrollbars that follow the theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 9999px; background: var(--scrollbar); }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* Recharts tooltip inherits its own inline colors; keep it on-surface. */
+.recharts-default-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop) !important;
+  color: var(--ink) !important;
+}
+.recharts-tooltip-item { color: var(--ink-2) !important; }
